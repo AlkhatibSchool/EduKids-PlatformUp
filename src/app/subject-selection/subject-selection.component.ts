@@ -14,9 +14,9 @@ import { CommonModule } from '@angular/common';
 export class SubjectSelectionComponent implements OnInit {
 
   constructor(private router: Router) {}
-
   ngOnInit() {
     this.stopAllSounds();
+    this.selectedPhase ="حضانة"
   }
 
   stopAllSounds() {
@@ -47,27 +47,27 @@ export class SubjectSelectionComponent implements OnInit {
   // استرجاع المراحل
   getPhases(): string[] {
     if (!this.selectedSection) return [];
+    return ["حضانة"]
     // الوصول إلى المفاتيح في كائن phases
-    return Object.keys(this.schoolStructure[this.selectedSection].phases);
   }
 
   // استرجاع الصفوف حسب المرحلة
   getGrades(): string[] {
-    if (!this.selectedSection || !this.selectedPhase) return [];
+    if (!this.selectedSection) return [];
     const structure = this.schoolStructure[this.selectedSection];
-    return structure.phases[this.selectedPhase].grades;
+    return structure.phases["حضانة"].grades;
   }
 
   // استرجاع المواد حسب المرحلة
   getSubjects(): string[] {
-    if (!this.selectedSection || !this.selectedPhase) return [];
+    if (!this.selectedSection) return [];
   
     const structure = this.schoolStructure[this.selectedSection];
   
     if (this.selectedGrade === 'KG1') {
-      return structure.phases[this.selectedPhase].subjects.filter(subject => subject !== 'English Crystal');
+      return structure.phases["حضانة"].subjects.filter(subject => subject !== 'English Crystal');
     } else {
-      return structure.phases[this.selectedPhase].subjects;
+      return structure.phases["حضانة"].subjects;
     }
   }
   
@@ -88,7 +88,7 @@ export class SubjectSelectionComponent implements OnInit {
       this.router.navigate(['/questions'], {
         queryParams: {
           section: this.selectedSection,
-          phase: this.selectedPhase,
+          phase: "حضانة",
           grade: this.selectedGrade,
           subject: this.selectedSubject
         }

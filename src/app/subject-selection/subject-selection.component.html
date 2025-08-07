@@ -14,7 +14,7 @@
   </label>
 
   <!-- اختر المرحلة -->
-  <div *ngIf="selectedSection">
+  <!-- <div *ngIf="selectedSection">
     <p>اختر المرحلة:</p>
     <label *ngFor="let phase of getPhases()">
       <input
@@ -26,10 +26,10 @@
       />
       {{ phase }}
     </label>
-  </div>
+  </div> -->
 
   <!-- اختر الصف -->
-  <div *ngIf="selectedPhase">
+  <div *ngIf="selectedSection">
     <p>اختر الصف:</p>
     <select [(ngModel)]="selectedGrade">
       <option *ngFor="let grade of getGrades()" [value]="grade">{{ grade }}</option>
